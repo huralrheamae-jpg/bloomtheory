@@ -89,6 +89,6 @@ You can also use VS Code Live Server or another static-file server.
 ## Repository and deployment
 
 - GitHub repository: https://github.com/huralrheamae-jpg/bloomtheory
-- Vercel live link: `[Add deployment URL]`
-- Filled report template: `[Add anyone-with-link-can-view report URL]`
-- YouTube demo: `[Add public YouTube video URL]`
+- Vercel live link: https://bloomtheory-three.vercel.app
+- Filled report template: https://docs.google.com/document/d/1ielDtqWInnhw9E0YrkHiX0eZ6K2IGqaq/edit?usp=sharing&ouid=114211131995575623034&rtpof=true&sd=true
+- YouTube demo: https://youtu.be/DmgoB_tbaYg?si=Z9BpcM7kCW0VEDIz
