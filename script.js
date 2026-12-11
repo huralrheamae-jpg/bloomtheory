@@ -100,7 +100,7 @@ function buildHistoricalUrl() {
     longitude: location.longitude,
     start_date: elements.historyStart.value,
     end_date: elements.historyEnd.value,
-    hourly: "soil_moisture_0_to_7cm,soil_temperature_0cm,precipitation,relative_humidity_2m",
+    hourly: "soil_moisture_0_to_7cm,soil_temperature_0cm,soil_temperature_0_to_7cm,precipitation,relative_humidity_2m",
     timezone: "Asia/Manila"
   });
   return `${HISTORICAL_URL}?${params.toString()}`;
@@ -328,7 +328,11 @@ function renderForecast(data) {
 function renderHistorical(data) {
   const times = getHourlyTimes(data);
   const moisture = getHourlyValues(data, "soil_moisture_0_to_7cm");
-  const soilTemperature = getHourlyValues(data, "soil_temperature_0cm");
+  const surfaceTemperature = getHourlyValues(data, "soil_temperature_0cm");
+  const depthTemperature = getHourlyValues(data, "soil_temperature_0_to_7cm");
+  const hasSurfaceTemperature = validNumbers(surfaceTemperature).length > 0;
+  const soilTemperature = hasSurfaceTemperature ? surfaceTemperature : depthTemperature;
+  const temperatureDepth = hasSurfaceTemperature ? "0 cm" : "0–7 cm";
   const labels = times.map(formatDateLabel);
 
   if (!times.length || !moisture.length) {
@@ -361,7 +365,7 @@ function renderHistorical(data) {
       "line",
       labels,
       [{
-        label: "Soil temperature (°C)",
+        label: `Soil temperature at ${temperatureDepth} (°C)`,
         data: soilTemperature,
         borderColor: "#c96f91",
         backgroundColor: "rgba(201, 111, 145, 0.12)",

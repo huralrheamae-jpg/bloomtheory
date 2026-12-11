@@ -22,7 +22,7 @@ https://api.open-meteo.com/v1/forecast?latitude=14.5995&longitude=120.9842&hourl
 Example historical request:
 
 ```text
-https://archive-api.open-meteo.com/v1/archive?latitude=14.5995&longitude=120.9842&start_date=2025-01-01&end_date=2025-01-07&hourly=soil_moisture_0_to_7cm,soil_temperature_0cm,precipitation,relative_humidity_2m&timezone=Asia%2FManila
+https://archive-api.open-meteo.com/v1/archive?latitude=14.5995&longitude=120.9842&start_date=2025-01-01&end_date=2025-01-07&hourly=soil_moisture_0_to_7cm,soil_temperature_0cm,soil_temperature_0_to_7cm,precipitation,relative_humidity_2m&timezone=Asia%2FManila
 ```
 
 The historical date range is clearly labeled in the interface. It uses archived data and does not represent a live forecast.
@@ -42,11 +42,11 @@ All requests use the `Asia/Manila` timezone.
 1. **Temperature Bloom** — Line chart of hourly air temperature in °C. A line chart makes daily warming and cooling patterns easy to identify.
 2. **Rainfall Petals** — Bar chart of hourly precipitation in mm. Bars clearly compare the amount of rainfall between hours.
 3. **Soil Moisture Monitor** — Line chart of archived soil moisture at 0–7 cm in m³/m³. A line shows moisture changes across the selected historical period.
-4. **Soil Temperature Comparison** — Line chart of archived 0 cm soil temperature in °C. It helps compare surface soil heating patterns with weather conditions.
+4. **Soil Temperature Comparison** — Line chart of archived soil temperature in °C. The historical endpoint currently returns `null` for `soil_temperature_0cm`, so the app uses the real `soil_temperature_0_to_7cm` value as a clearly labeled fallback instead of inventing data.
 
 ## Data transformation
 
-The JavaScript reads the API's `hourly.time` array and its matching hourly variable arrays. Labels are converted to readable Philippine-time dates. Chart datasets contain only values returned by the APIs. Summary cards calculate a latest value, precipitation total, and average soil moisture where valid numeric values exist. Missing or unavailable values are not invented.
+The JavaScript reads the API's `hourly.time` array and its matching hourly variable arrays. Labels are converted to readable Philippine-time dates. Chart datasets contain only values returned by the APIs. Summary cards calculate a latest value, precipitation total, and average soil moisture where valid numeric values exist. Missing or unavailable values are not invented. For soil temperature, the app checks `soil_temperature_0cm` first and uses the real `soil_temperature_0_to_7cm` array only when the 0 cm variable contains no valid numbers.
 
 ## Features
 

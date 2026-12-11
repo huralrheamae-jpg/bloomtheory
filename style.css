@@ -622,10 +622,6 @@ button {
   box-shadow: var(--shadow);
 }
 
-.chart-card-large {
-  grid-column: 1 / -1;
-}
-
 .chart-header {
   display: flex;
   align-items: start;
@@ -670,10 +666,6 @@ button {
 .chart-wrap {
   position: relative;
   height: 310px;
-}
-
-.chart-card-large .chart-wrap {
-  height: 340px;
 }
 
 .chart-wrap canvas {
@@ -864,10 +856,6 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .chart-card-large {
-    grid-column: auto;
-  }
-
   .data-source-card {
     grid-template-columns: 1fr;
   }
@@ -928,8 +916,7 @@ footer {
     padding: 18px 14px;
   }
 
-  .chart-wrap,
-  .chart-card-large .chart-wrap {
+  .chart-wrap {
     height: 290px;
   }
 
