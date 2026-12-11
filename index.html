@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bloom Theory is a Philippine botanical weather and soil analytics dashboard powered by Open-Meteo.">
+  <title>Bloom Theory | Botanical Environmental Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="petal petal-one"></span>
+          <span class="petal petal-two"></span>
+          <span class="petal petal-three"></span>
+          <span class="petal petal-four"></span>
+          <span class="brand-core"></span>
+        </div>
+        <div>
+          <p class="brand-name">BLOOM THEORY</p>
+          <p class="brand-tagline">Botanical analytics</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Dashboard sections">
+        <a class="nav-link active" href="#overview">
+          <span aria-hidden="true">⌂</span> Overview
+        </a>
+        <a class="nav-link" href="#forecast">
+          <span aria-hidden="true">◌</span> Weather
+        </a>
+        <a class="nav-link" href="#historical">
+          <span aria-hidden="true">⌇</span> Soil history
+        </a>
+        <a class="nav-link" href="#data-sources">
+          <span aria-hidden="true">◎</span> Data sources
+        </a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="sidebar-note-icon" aria-hidden="true">✿</span>
+        <p>Growing insight,<br>one hour at a time.</p>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div>
+          <p class="eyebrow">Philippine growing environments</p>
+          <h1>Environmental Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="updated-wrap">
+            <span class="status-dot"></span>
+            <span>Last updated</span>
+            <strong id="lastUpdated">Waiting for data</strong>
+          </div>
+          <button class="refresh-button" id="refreshButton" type="button">
+            <span aria-hidden="true">↻</span> Refresh
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-card" id="overview">
+        <div class="hero-copy">
+          <p class="eyebrow">Garden intelligence</p>
+          <h2>Understand the climate<br>beneath every bloom.</h2>
+          <p>Compare live weather forecasts with historical soil conditions across selected Philippine locations.</p>
+        </div>
+        <div class="hero-flower" aria-hidden="true">
+          <span class="hero-petal hero-petal-a"></span>
+          <span class="hero-petal hero-petal-b"></span>
+          <span class="hero-petal hero-petal-c"></span>
+          <span class="hero-petal hero-petal-d"></span>
+          <span class="hero-center"></span>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="Dashboard controls">
+        <div class="control-field">
+          <label for="locationSelect">Location</label>
+          <select id="locationSelect">
+            <option value="manila">Manila</option>
+            <option value="baguio">Baguio</option>
+            <option value="cebu">Cebu City</option>
+            <option value="davao">Davao City</option>
+            <option value="ipil">Ipil, Zamboanga Sibugay</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="forecastPeriod">Forecast period</label>
+          <select id="forecastPeriod">
+            <option value="1">1 day</option>
+            <option value="3" selected>3 days</option>
+            <option value="7">7 days</option>
+          </select>
+        </div>
+        <div class="control-field date-field">
+          <label for="historyStart">Historical start</label>
+          <input id="historyStart" type="date" value="2025-01-01" min="1940-01-01">
+        </div>
+        <div class="control-field date-field">
+          <label for="historyEnd">Historical end</label>
+          <input id="historyEnd" type="date" value="2025-01-07" min="1940-01-01">
+        </div>
+        <button class="apply-history" id="applyHistory" type="button">Apply historical range</button>
+      </section>
+
+      <div class="range-note" id="rangeNote">
+        <span aria-hidden="true">◷</span>
+        <span>Historical range: <strong>January 1–7, 2025</strong>. This is archived data, not a live forecast.</span>
+      </div>
+
+      <section class="metrics-grid" aria-label="Summary metrics">
+        <article class="metric-card">
+          <div class="metric-icon temperature-icon" aria-hidden="true">♨</div>
+          <div>
+            <p>Current temperature</p>
+            <strong id="temperatureMetric">—</strong>
+            <span id="temperatureMeta">Forecast API</span>
+          </div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon rain-icon" aria-hidden="true">≋</div>
+          <div>
+            <p>Forecast rainfall</p>
+            <strong id="rainMetric">—</strong>
+            <span id="rainMeta">Selected period</span>
+          </div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon humidity-icon" aria-hidden="true">◉</div>
+          <div>
+            <p>Relative humidity</p>
+            <strong id="humidityMetric">—</strong>
+            <span id="humidityMeta">Latest forecast hour</span>
+          </div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon soil-icon" aria-hidden="true">⌁</div>
+          <div>
+            <p>Average soil moisture</p>
+            <strong id="soilMetric">—</strong>
+            <span id="soilMeta">Historical range</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-heading" id="forecast">
+        <div>
+          <p class="eyebrow">Weather forecast</p>
+          <h2>Atmospheric rhythm</h2>
+        </div>
+        <div class="api-status" id="forecastStatus" role="status">
+          <span class="status-indicator loading"></span>
+          <span>Forecast API loading</span>
+        </div>
+      </section>
+
+      <section class="chart-grid">
+        <article class="chart-card chart-card-large">
+          <div class="chart-header">
+            <div>
+              <p class="chart-kicker">Hourly profile</p>
+              <h3>Temperature Bloom</h3>
+              <p>Hourly air temperature in °C</p>
+            </div>
+            <span class="chart-badge">Weather API</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="temperatureChart" aria-label="Hourly temperature line chart"></canvas>
+            <div class="chart-message" id="temperatureMessage">Loading temperature data…</div>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <p class="chart-kicker">Hourly profile</p>
+              <h3>Rainfall Petals</h3>
+              <p>Hourly precipitation in mm</p>
+            </div>
+            <span class="chart-badge">Weather API</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="rainfallChart" aria-label="Hourly precipitation bar chart"></canvas>
+            <div class="chart-message" id="rainfallMessage">Loading rainfall data…</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-heading" id="historical">
+        <div>
+          <p class="eyebrow">Archived soil conditions</p>
+          <h2>Below-ground story</h2>
+        </div>
+        <div class="api-status" id="historicalStatus" role="status">
+          <span class="status-indicator loading"></span>
+          <span>Historical API loading</span>
+        </div>
+      </section>
+
+      <section class="chart-grid">
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <p class="chart-kicker">Archived hourly values</p>
+              <h3>Soil Moisture Monitor</h3>
+              <p>Moisture at 0–7 cm depth in m³/m³</p>
+            </div>
+            <span class="chart-badge">Historical API</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="soilMoistureChart" aria-label="Hourly soil moisture line chart"></canvas>
+            <div class="chart-message" id="soilMoistureMessage">Loading soil moisture data…</div>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <p class="chart-kicker">Archived hourly values</p>
+              <h3>Soil Temperature Comparison</h3>
+              <p>Surface soil temperature in °C</p>
+            </div>
+            <span class="chart-badge">Historical API</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="soilTemperatureChart" aria-label="Hourly soil temperature line chart"></canvas>
+            <div class="chart-message" id="soilTemperatureMessage">Loading soil temperature data…</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="data-source-card" id="data-sources">
+        <div>
+          <p class="eyebrow">Transparent by design</p>
+          <h2>Data sources & interpretation</h2>
+          <p>Weather and historical soil values are retrieved directly from Open-Meteo public endpoints. Forecast values are modeled weather estimates; historical values are archived observations/model products.</p>
+        </div>
+        <div class="source-list">
+          <div class="source-item">
+            <span class="source-dot"></span>
+            <div>
+              <strong>Weather Forecast API</strong>
+              <p>Temperature, precipitation, humidity, and wind speed</p>
+            </div>
+          </div>
+          <div class="source-item">
+            <span class="source-dot historical-dot"></span>
+            <div>
+              <strong>Historical Weather API</strong>
+              <p>Soil moisture, soil temperature, precipitation, and humidity</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Bloom Theory · Botanical environmental intelligence for the Philippines</p>
+        <p>Powered by Open-Meteo · Asia/Manila timezone</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="global-error" id="globalError" role="alert" aria-live="assertive"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
